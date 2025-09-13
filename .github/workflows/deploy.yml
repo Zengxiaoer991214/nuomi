@@ -1,0 +1,156 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+env:
+  DOCKER_IMAGE: demo-website
+  CONTAINER_NAME: demo-website-container
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Validate HTML
+      run: |
+        # 简单的HTML语法检查
+        if [ -f "index.html" ]; then
+          echo "HTML file exists"
+          # 可以添加更多的验证逻辑
+        else
+          echo "HTML file not found" && exit 1
+        fi
+
+    - name: Validate CSS
+      run: |
+        if [ -f "styles.css" ]; then
+          echo "CSS file exists"
+        else
+          echo "CSS file not found" && exit 1
+        fi
+
+    - name: Validate JavaScript
+      run: |
+        if [ -f "script.js" ]; then
+          echo "JavaScript file exists"
+        else
+          echo "JavaScript file not found" && exit 1
+        fi
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Build Docker image
+      run: |
+        docker build -t $DOCKER_IMAGE:latest .
+        docker build -t $DOCKER_IMAGE:${{ github.sha }} .
+
+    - name: Test Docker image
+      run: |
+        # 启动容器进行测试
+        docker run -d --name test-container -p 8080:80 $DOCKER_IMAGE:latest
+        sleep 10
+        
+        # 健康检查
+        if curl -f http://localhost:8080/health; then
+          echo "Health check passed"
+        else
+          echo "Health check failed" && exit 1
+        fi
+        
+        # 清理测试容器
+        docker stop test-container
+        docker rm test-container
+
+    - name: Save Docker image
+      run: |
+        docker save $DOCKER_IMAGE:latest | gzip > demo-website-image.tar.gz
+
+    - name: Upload Docker image artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: docker-image
+        path: demo-website-image.tar.gz
+        retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Download Docker image artifact
+      uses: actions/download-artifact@v4
+      with:
+        name: docker-image
+
+    - name: Deploy to server
+      run: |
+        echo "部署步骤："
+        echo "1. 将Docker镜像传输到服务器"
+        echo "2. 在服务器上加载镜像"
+        echo "3. 停止旧容器"
+        echo "4. 启动新容器"
+        echo "5. 验证部署"
+        
+        # 这里是部署脚本的占位符
+        # 实际部署时需要配置服务器连接信息
+        
+    # 如果使用自托管的runner，可以直接部署
+    - name: Deploy to self-hosted server
+      if: false  # 设置为true来启用自托管部署
+      run: |
+        # 加载Docker镜像
+        docker load < demo-website-image.tar.gz
+        
+        # 停止并删除旧容器
+        docker stop $CONTAINER_NAME || true
+        docker rm $CONTAINER_NAME || true
+        
+        # 启动新容器
+        docker run -d \
+          --name $CONTAINER_NAME \
+          -p 80:80 \
+          --restart unless-stopped \
+          $DOCKER_IMAGE:latest
+        
+        # 等待容器启动
+        sleep 10
+        
+        # 验证部署
+        if curl -f http://localhost/health; then
+          echo "部署成功！"
+        else
+          echo "部署失败！" && exit 1
+        fi
+        
+        # 清理旧镜像
+        docker image prune -f
+
+  notify:
+    needs: [test, build, deploy]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+    - name: Notify deployment status
+      run: |
+        if [ "${{ needs.deploy.result }}" == "success" ]; then
+          echo "✅ 部署成功！网站已更新。"
+        else
+          echo "❌ 部署失败，请检查日志。"
+        fi

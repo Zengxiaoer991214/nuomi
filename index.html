@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Website - 欢迎访问我的网站</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <h1>Demo Site</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#services">服务</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">欢迎来到我的演示网站</h2>
+                <p class="hero-subtitle">这是一个现代化的响应式网站演示，适合绑定您的域名</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showMessage()">开始探索</button>
+                    <button class="btn btn-secondary">了解更多</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="placeholder-image">🌟</div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">关于我们</h2>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="card-icon">🚀</div>
+                        <h3>快速部署</h3>
+                        <p>快速搭建和部署您的网站，支持自定义域名绑定</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">📱</div>
+                        <h3>响应式设计</h3>
+                        <p>完美适配各种设备，提供最佳的用户体验</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="card-icon">⚡</div>
+                        <h3>高性能</h3>
+                        <p>优化的代码结构，确保网站快速加载</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="section bg-light">
+            <div class="container">
+                <h2 class="section-title">我们的服务</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h3>网站开发</h3>
+                        <p>专业的网站开发服务，从设计到部署一站式解决方案</p>
+                    </div>
+                    <div class="service-item">
+                        <h3>域名配置</h3>
+                        <p>协助您完成域名绑定和DNS配置，让网站快速上线</p>
+                    </div>
+                    <div class="service-item">
+                        <h3>技术支持</h3>
+                        <p>提供持续的技术支持和维护服务</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">联系我们</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong>服务器IP:</strong> <span id="server-ip">172.16.0.9</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>端口:</strong> <span id="server-port">8000</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong>状态:</strong> <span class="status-online">在线运行</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Demo Website. 演示网站 - 可绑定您的域名</p>
+            <p class="footer-note">当前时间: <span id="current-time"></span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

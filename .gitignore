@@ -1,0 +1,98 @@
+# 操作系统生成的文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 编辑器和IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 日志文件
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 运行时数据
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# 依赖目录
+node_modules/
+bower_components/
+
+# 构建输出
+dist/
+build/
+out/
+
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Docker相关
+*.tar.gz
+demo-website-image.tar.gz
+
+# 临时文件
+*.tmp
+*.temp
+
+# 备份文件
+*.bak
+*.backup
+
+# 压缩文件
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# 系统文件
+*.so
+*.dylib
+*.dll
+
+# 测试覆盖率
+coverage/
+*.lcov
+
+# 缓存
+.cache/
+.parcel-cache/
+
+# 本地配置
+config.local.js
+config.local.json
+
+# SSL证书
+*.pem
+*.key
+*.crt
+*.csr
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 部署相关
+deploy-key
+deploy-key.pub
